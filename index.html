@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aegis 1.1.0 — Hybrid Decentralized Messenger</title>
-  <meta name="description" content="Aegis 1.0.0 is an open-source hybrid decentralized messenger combining libsignal Double Ratchet + PQXDH (Rust FFI), OpenMLS groups, independent Python archive nodes, 24-word recovery, Material You themes, and a capability-based Dart Plugin SDK.">
+  <meta name="description" content="Aegis 1.1.0 — Sovereign, end-to-end encrypted messaging powered by libsignal PQXDH + Double Ratchet, OpenMLS groups, independent Python archive nodes, Material You + AMOLED themes, and a sandboxed Dart Plugin SDK.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
     <div class="grid-mesh"></div>
     <div class="orb orb-cobalt"></div>
     <div class="orb orb-cyan"></div>
-    <div class="orb orb-gold"></div>
+    <div class="orb orb-violet"></div>
   </div>
 
   <header class="topbar">
@@ -33,9 +33,9 @@
 
       <nav class="nav" aria-label="Main navigation">
         <a href="#downloads">Download</a>
-        <a href="#how-it-works">How It Works</a>
+        <a href="#compare">Why Aegis</a>
         <a href="#features">Features</a>
-        <a href="#ecosystem">Repositories</a>
+        <a href="#ecosystem">Ecosystem</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -47,20 +47,20 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Flagship Hero with Live Interactive Themeable Messenger Preview -->
     <section class="hero">
       <div class="wrap hero-layout">
         <div class="hero-left">
           <div class="status-chip">
             <span class="pulse-dot"></span>
-            <span>AGPLv3 · ZERO CENTRAL SERVERS · v1.1.0</span>
+            <span>AGPLv3 · POST-QUANTUM E2EE · ZERO CENTRAL SERVERS</span>
           </div>
           <h1>
-            Sovereign messaging built on
-            <span class="accent-text">verifiable cryptography</span>
+            Private messaging,
+            <span class="accent-text">rebuilt from zero trust.</span>
           </h1>
           <p class="hero-sub">
-            Aegis 1.1.0 unifies <strong>libsignal Double Ratchet &amp; PQXDH</strong> (via a native Rust FFI bridge) for 1:1 chats, <strong>OpenMLS</strong> for groups, independent Python archive nodes with WebSocket <code>/ws</code>, 24-word BIP-39 recovery, Material You + AMOLED customization, and a sandboxed Dart Plugin SDK.
+            Aegis 1.1.0 pairs <strong>libsignal PQXDH &amp; Double Ratchet</strong> (Rust FFI) with <strong>OpenMLS groups</strong>, Sealed Sender envelopes, fixed-bucket traffic padding, independent Python archive nodes, and an ultra-customizable Material You &amp; AMOLED interface.
           </p>
 
           <div class="hero-cta">
@@ -68,105 +68,90 @@
               Launch Web App
               <span aria-hidden="true">→</span>
             </a>
-            <a href="https://github.com/aegis-messenger/aegis-client" target="_blank" rel="noopener" class="btn-outline">
-              Download Client 1.1
-            </a>
-            <a href="https://github.com/aegis-messenger/aegis-node" target="_blank" rel="noopener" class="btn-outline">
-              Run a Node
+            <a href="https://github.com/aegis-messenger/aegis-client/releases/download/v1.1.0/Aegis-1.1.0-android-arm64-v8a.apk" class="btn-outline">
+              Download Android APK
             </a>
           </div>
 
-          <div class="platform-strip">
-            <span>Web</span><i>·</i><span>Android</span><i>·</i><span>Linux</span><i>·</i><span>Windows</span><i>·</i><span>macOS</span><i>·</i><span>iOS</span>
+          <div class="stats-bar">
+            <div class="stat"><strong>256-bit</strong><span>BIP-39 Entropy</span></div>
+            <div class="stat"><strong>ML-KEM-1024</strong><span>Post-Quantum 1:1</span></div>
+            <div class="stat"><strong>0</strong><span>Central Servers</span></div>
+            <div class="stat"><strong>6</strong><span>Platforms + Web</span></div>
           </div>
 
           <div class="audit-callout">
-            <span class="gold-tag">AUDIT NOTICE</span>
-            <span>Aegis 1.0.0 is an open-source decentralized release on <code>aegis-lab-1</code> pending an independent third-party security audit.</span>
+            <span class="gold-tag">AUDIT STATUS</span>
+            <span>Open-source testnet release (<code>aegis-lab-1</code>) pending independent third-party security audit.</span>
           </div>
         </div>
 
-        <!-- Unique Interactive Protocol & Vault Inspector -->
+        <!-- Live Interactive Themeable Client Preview -->
         <div class="hero-right">
-          <div class="vault-console">
-            <div class="vault-header">
-              <div class="vault-title">
-                <span class="vault-icon">◈</span>
-                <span>AEGIS CRYPTO INSPECTOR</span>
-              </div>
-              <div class="vault-tabs" role="tablist">
-                <button class="vtab is-active" data-mode="signal" type="button">1:1 Signal</button>
-                <button class="vtab" data-mode="mls" type="button">OpenMLS</button>
-                <button class="vtab" data-mode="plugins" type="button">Plugins</button>
+          <div class="preview-shell" id="live-preview" data-preview-theme="night">
+            <div class="preview-bar">
+              <div class="preview-dots"><span></span><span></span><span></span></div>
+              <div class="preview-title">Aegis 1.1.0 · Live Preview</div>
+              <div class="theme-switcher" role="group" aria-label="Preview theme">
+                <button class="tsw is-active" data-ptheme="night" type="button">Night Blue</button>
+                <button class="tsw" data-ptheme="amoled" type="button">AMOLED</button>
+                <button class="tsw" data-ptheme="day" type="button">Day</button>
               </div>
             </div>
 
-            <div class="vault-body" id="vault-signal">
-              <div class="metric-row">
-                <div class="metric">
-                  <label>ENGINE</label>
-                  <strong>libsignal v0.99.4 (Rust FFI)</strong>
+            <div class="preview-app">
+              <div class="p-rail">
+                <div class="p-chat is-active">
+                  <div class="p-av p-av-sky">AL</div>
+                  <div class="p-meta">
+                    <div class="p-row"><strong>Alice</strong><span>15:42</span></div>
+                    <p>Safety Number verified ✓</p>
+                  </div>
                 </div>
-                <div class="metric">
-                  <label>KEY AGREEMENT</label>
-                  <strong class="cyan">PQXDH (X25519 + ML-KEM-1024)</strong>
+                <div class="p-chat">
+                  <div class="p-av p-av-jade">AC</div>
+                  <div class="p-meta">
+                    <div class="p-row"><strong>Aegis Core</strong><span>15:39</span></div>
+                    <p>OpenMLS · Epoch 12</p>
+                  </div>
+                </div>
+                <div class="p-chat">
+                  <div class="p-av p-av-violet">SN</div>
+                  <div class="p-meta">
+                    <div class="p-row"><strong>Saved Notes</strong><span>14:10</span></div>
+                    <p>/calc 256 * 4 = 1024</p>
+                  </div>
                 </div>
               </div>
-              <div class="ratchet-log">
-                <div class="r-line"><span class="step">01</span><span>Fetch Ed25519-signed PreKeyBundle from <code>/v1/prekeys</code></span></div>
-                <div class="r-line"><span class="step">02</span><span>Verify signature &amp; advance Double Ratchet DH chain</span></div>
-                <div class="r-line"><span class="step">03</span><span>Forward Secrecy active · consumed PreKey rejected on replay</span></div>
-              </div>
-              <div class="safety-box">
-                <div class="safety-head">
-                  <span>SYMMETRIC SAFETY NUMBER (60 DIGITS)</span>
-                  <button id="regen-fp" class="mini-btn" type="button">Rotate Keys</button>
-                </div>
-                <code id="safety-digits">48291 03948 77210 55419 88302 19405 66281 90412 31874 50291 77410 62938</code>
-              </div>
-            </div>
 
-            <div class="vault-body is-hidden" id="vault-mls">
-              <div class="metric-row">
-                <div class="metric">
-                  <label>CIPHERSUITE</label>
-                  <strong>MLS_128_DHKEMX25519_AES128GCM</strong>
+              <div class="p-conv">
+                <div class="p-conv-head">
+                  <div class="p-av p-av-sky p-av-sm">AL</div>
+                  <div>
+                    <strong>Alice · @alice</strong>
+                    <span>PQXDH + Sealed Sender · Padding 1KiB</span>
+                  </div>
                 </div>
-                <div class="metric">
-                  <label>TOPOLOGY</label>
-                  <strong class="cyan">Async TreeKEM · Multi-Device</strong>
+                <div class="p-msgs">
+                  <div class="p-bub p-in">
+                    Squircle avatars + Night Blue look super crisp on Android 1.1!
+                    <span class="p-t">15:41</span>
+                  </div>
+                  <div class="p-bub p-out">
+                    <div class="p-quote">Squircle avatars + Night Blue...</div>
+                    And 1:1 chats run libsignal Rust FFI with Forward Secrecy &amp; Disappearing TTL.
+                    <span class="p-t">15:42 ✓✓</span>
+                  </div>
+                  <div class="p-bub p-plug">
+                    <em>🧩 Quick Calc Plugin</em>
+                    256 * 4 = <strong>1024</strong>
+                    <span class="p-t">15:42 ✓✓</span>
+                  </div>
                 </div>
-              </div>
-              <div class="ratchet-log">
-                <div class="r-line"><span class="step">01</span><span>Add or revoke devices via signed MLS Commits</span></div>
-                <div class="r-line"><span class="step">02</span><span>Encrypted media chunked into 96 KiB verified archive blocks</span></div>
-                <div class="r-line"><span class="step">03</span><span>24-word BIP-39 phrase restores account keys &amp; history</span></div>
-              </div>
-              <div class="safety-box">
-                <div class="safety-head"><span>TRANSPORT LAYER</span></div>
-                <code>WebSocket /ws · SOCKS5 / Tor obfs4 · Official Nodes Failover</code>
-              </div>
-            </div>
-
-            <div class="vault-body is-hidden" id="vault-plugins">
-              <div class="metric-row">
-                <div class="metric">
-                  <label>SANDBOX</label>
-                  <strong>Capability-Based Dart SDK</strong>
+                <div class="p-comp">
+                  <span>Write a message or /calc...</span>
+                  <a href="./web/" class="p-try">Try Live →</a>
                 </div>
-                <div class="metric">
-                  <label>KEY ISOLATION</label>
-                  <strong class="gold">Zero Access to Keys / 24 Words</strong>
-                </div>
-              </div>
-              <div class="ratchet-log">
-                <div class="r-line"><span class="step">UI</span><span>Material You · AMOLED Pure Black · 4 Icon Packs · .aegistheme</span></div>
-                <div class="r-line"><span class="step">CMD</span><span><code>/calc 256 * 4</code> → <strong>1024</strong> (local, permission: <code>slashCommands</code>)</span></div>
-                <div class="r-line"><span class="step">HOOK</span><span>Smart Typography transforms <code>-></code> to <code>→</code> (permission: <code>messagesTransform</code>)</span></div>
-              </div>
-              <div class="safety-box">
-                <div class="safety-head"><span>SDK PACKAGE</span></div>
-                <code>packages/aegis_plugin_sdk · aegis-messenger/aegis-bots</code>
               </div>
             </div>
           </div>
@@ -174,201 +159,167 @@
       </div>
     </section>
 
-    <!-- Direct 1-Click Downloads Strip -->
+    <!-- Direct 1-Click Downloads -->
     <section id="downloads" class="section section-compact">
       <div class="wrap">
         <div class="sec-header">
           <span class="kicker">DIRECT DOWNLOADS · v1.1.0</span>
-          <h2>Install Aegis in one click</h2>
+          <h2>One click for every platform</h2>
         </div>
         <div class="dl-grid">
           <a class="dl-tile dl-featured" href="https://github.com/aegis-messenger/aegis-client/releases/download/v1.1.0/Aegis-1.1.0-android-arm64-v8a.apk">
             <span class="dl-os">Android (ARM64)</span>
             <strong>Aegis-1.1.0.apk</strong>
-            <span class="dl-meta">42.6 MB · Direct APK</span>
+            <span class="dl-meta">Direct APK · Verified SHA-256</span>
           </a>
           <a class="dl-tile" href="./web/">
-            <span class="dl-os">Browser</span>
-            <strong>Aegis Web App</strong>
-            <span class="dl-meta">Instant · Zero Install</span>
+            <span class="dl-os">Web Browser</span>
+            <strong>Aegis Web 1.1.0</strong>
+            <span class="dl-meta">Instant · Web Crypto Vault</span>
           </a>
           <a class="dl-tile" href="https://github.com/aegis-messenger/aegis-client/releases/download/v1.1.0/aegis-client-windows-x64.zip">
             <span class="dl-os">Windows x64</span>
-            <strong>aegis-windows.zip</strong>
-            <span class="dl-meta">24.6 MB · Portable</span>
+            <strong>Windows Bundle</strong>
+            <span class="dl-meta">Portable ZIP · Native</span>
           </a>
           <a class="dl-tile" href="https://github.com/aegis-messenger/aegis-client/releases/download/v1.1.0/aegis-client-linux-x64.tar.gz">
             <span class="dl-os">Linux x64</span>
-            <strong>aegis-linux.tar.gz</strong>
-            <span class="dl-meta">25.1 MB · Bundle</span>
+            <strong>Linux Archive</strong>
+            <span class="dl-meta">tar.gz · GTK3 Native</span>
           </a>
           <a class="dl-tile" href="https://github.com/aegis-messenger/aegis-client/releases/download/v1.1.0/aegis-client-macos.zip">
             <span class="dl-os">macOS</span>
-            <strong>aegis-macos.zip</strong>
-            <span class="dl-meta">41.9 MB · App Bundle</span>
+            <strong>macOS App</strong>
+            <span class="dl-meta">Universal Bundle ZIP</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Clear 3-Step Explainer -->
-    <section id="how-it-works" class="section section-tinted">
+    <!-- Comparison Matrix -->
+    <section id="compare" class="section section-tinted">
       <div class="wrap">
         <div class="sec-header">
-          <span class="kicker">HOW IT WORKS</span>
-          <h2>Private messaging in three simple steps</h2>
+          <span class="kicker">WHY AEGIS</span>
+          <h2>Built for sovereignty, not surveillance</h2>
         </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-num">01</span>
-            <h3>Create your 24-word key</h3>
-            <p>Your account is generated locally on your device. Optionally bind a hashed email or phone OTP to prevent spam without exposing your identity.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">02</span>
-            <h3>Connect to any node</h3>
-            <p>Pick a community node from <code>official-nodes</code> or run your own Python <code>aegis-node</code>. Route through Tor/SOCKS5 anytime.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">03</span>
-            <h3>Chat &amp; customize everything</h3>
-            <p>Enjoy 1:1 libsignal encryption, OpenMLS groups, AMOLED &amp; Night Blue themes, Squircle avatars, icon packs, and sandboxed Dart plugins.</p>
-          </div>
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-aegis">Aegis 1.1.0</th>
+                <th>Typical Cloud Messengers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Post-Quantum 1:1 E2EE (PQXDH + Double Ratchet)</td>
+                <td class="col-aegis yes">✓ Native Rust libsignal FFI</td>
+                <td class="no">Opt-in or none</td>
+              </tr>
+              <tr>
+                <td>Encrypted Group Chats (OpenMLS)</td>
+                <td class="col-aegis yes">✓ Always-on OpenMLS</td>
+                <td class="no">Server-side cloud storage</td>
+              </tr>
+              <tr>
+                <td>Metadata Protection (Sealed Sender + Fixed Padding)</td>
+                <td class="col-aegis yes">✓ 256B–64KiB Buckets + Tor</td>
+                <td class="no">Centralized metadata logs</td>
+              </tr>
+              <tr>
+                <td>Self-Hostable Archive Nodes &amp; WebSocket /ws</td>
+                <td class="col-aegis yes">✓ Open Python Node (AGPLv3)</td>
+                <td class="no">Closed proprietary servers</td>
+              </tr>
+              <tr>
+                <td>Deep UI Customization &amp; Sandboxed Plugin SDK</td>
+                <td class="col-aegis yes">✓ AMOLED, Squircle, Icon Packs, Dart SDK</td>
+                <td class="no">Requires unofficial forks</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- Asymmetric Capabilities Bento -->
+    <!-- Capabilities Bento -->
     <section id="features" class="section">
       <div class="wrap">
         <div class="sec-header">
-          <span class="kicker">CAPABILITIES</span>
-          <h2>Engineered for privacy, speed, and deep customization</h2>
+          <span class="kicker">ARCHITECTURE &amp; FEATURES</span>
+          <h2>Every layer engineered for security and craft</h2>
         </div>
-
         <div class="bento">
           <article class="tile tile-wide">
-            <div class="tile-label">01 · END-TO-END CRYPTOGRAPHY</div>
-            <h3>Double Ratchet + PQXDH for 1:1, OpenMLS for Groups</h3>
-            <p>
-              A native Rust FFI bridge compiles <code>libsignal-protocol v0.99.4</code> directly into Flutter for post-quantum X3DH, Forward Secrecy, Post-Compromise Security, and 60-digit Safety Numbers—while OpenMLS secures multi-device group chats.
-            </p>
+            <div class="tile-label">01 · LIBSIGNAL RUST FFI + OPENMLS</div>
+            <h3>Post-Quantum 1:1 &amp; Multi-Device Groups</h3>
+            <p>1:1 chats use <code>libsignal-protocol v0.99.4</code> (X25519 + ML-KEM-1024 + Double Ratchet + 60-digit Safety Numbers) compiled via Rust FFI, while groups run on OpenMLS with verified device sessions.</p>
           </article>
-
           <article class="tile tile-wide">
-            <div class="tile-label">02 · MATERIAL YOU &amp; CUSTOMIZATION</div>
-            <h3>AMOLED Pure Black, Icon Packs, and .aegistheme JSON</h3>
-            <p>
-              Tailor every detail of the client: Light, Dark, and Pure Black AMOLED surfaces, 7 curated accents, 4 built-in icon packs (Material, Solar, Phosphor, Outline), customizable bubble radius, compact chat density, and portable theme presets.
-            </p>
+            <div class="tile-label">02 · METADATA HARDENING</div>
+            <h3>Sealed Sender, Fixed Padding &amp; Tor</h3>
+            <p>Payloads are padded into fixed buckets (<code>256B–64KiB</code>), wrapped in ephemeral X25519 sealed-sender envelopes, and routed over Tor/obfs4/SOCKS5 with optional Disappearing Messages TTL.</p>
           </article>
-
           <article class="tile">
-            <div class="tile-label">03 · PLUGINS &amp; SDK</div>
-            <h3>Sandboxed Dart Plugins</h3>
-            <p>Explicit per-plugin permissions for slash commands and outgoing hooks, completely isolated from private keys and encrypted stores.</p>
+            <div class="tile-label">03 · UI &amp; THEMING</div>
+            <h3>Material You &amp; AMOLED</h3>
+            <p>Night Blue, Day, and Pure Black AMOLED modes, Squircle avatars, 8 accents, 4 icon packs, live bubble radius, and <code>.aegistheme</code> JSON.</p>
           </article>
-
           <article class="tile">
-            <div class="tile-label">04 · ARCHIVE NODES</div>
-            <h3>SQLite PreKeys &amp; WS /ws</h3>
-            <p>Independent Python nodes serve PoW archive blocks, persistent Ed25519-verified PreKeyBundles, live WebSocket topic push, and IP rate-limiting.</p>
+            <div class="tile-label">04 · PLUGIN SDK</div>
+            <h3>Capability-Based Plugins</h3>
+            <p>Dart plugins run with explicit permissions and zero access to private keys, 24 words, or encrypted databases.</p>
           </article>
-
           <article class="tile">
-            <div class="tile-label">05 · SOVEREIGN IDENTITY</div>
-            <h3>24-Word BIP-39 Recovery</h3>
-            <p>No phone numbers, no email, no central account servers. Restore your identity and encrypted preferences from 24 words.</p>
+            <div class="tile-label">05 · ARCHIVE NODE</div>
+            <h3>SQLite PreKeys &amp; OTP</h3>
+            <p>Python node with WebSocket <code>/ws</code> push, persistent signed PreKeys, hashed Email/Phone OTP anti-Sybil, and rate limiting.</p>
           </article>
-
           <article class="tile">
-            <div class="tile-label">06 · CENSORSHIP RESISTANCE</div>
-            <h3>Tor, SOCKS5 &amp; Calls</h3>
-            <p>Built-in SOCKS5/Tor obfs4 routing, automatic discovery via <code>official-nodes</code>, and encrypted WebRTC voice and video calls.</p>
+            <div class="tile-label">06 · 24-WORD RECOVERY</div>
+            <h3>No Central Lock-In</h3>
+            <p>256-bit BIP-39 entropy derives separate wallet, archive, and messaging keys with zero central account authority.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture Strip -->
-    <section id="protocol" class="section section-tinted">
-      <div class="wrap">
-        <div class="sec-header">
-          <span class="kicker">ARCHITECTURE</span>
-          <h2>Clean separation across four open repositories</h2>
-        </div>
-
-        <div class="arch-diagram">
-          <div class="arch-node">
-            <span class="arch-badge">FLUTTER + RUST</span>
-            <strong>aegis-client</strong>
-            <p>Cross-platform UI, Rust libsignal FFI, OpenMLS engine, Material You themes, Dart Plugin Host</p>
-          </div>
-          <div class="arch-link">⇄</div>
-          <div class="arch-node arch-core">
-            <span class="arch-badge">PYTHON + SQLITE</span>
-            <strong>aegis-node</strong>
-            <p>PoW archive ledger, WebSocket /ws push, /v1/prekeys directory, rate-limiter, reorg guard</p>
-          </div>
-          <div class="arch-link">⇄</div>
-          <div class="arch-node">
-            <span class="arch-badge">DIRECTORY &amp; BOTS</span>
-            <strong>official-nodes &amp; aegis-bots</strong>
-            <p>Verified public node directory (nodes.json), bot SDK, protocol docs, and extensions</p>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- Ecosystem & Quickstart -->
-    <section id="ecosystem" class="section">
+    <section id="ecosystem" class="section section-tinted">
       <div class="wrap">
         <div class="sec-header">
-          <span class="kicker">REPOSITORIES &amp; QUICKSTART</span>
-          <h2>Explore the Aegis 1.0.0 ecosystem</h2>
+          <span class="kicker">OPEN SOURCE ECOSYSTEM</span>
+          <h2>Four focused repositories under GNU AGPLv3</h2>
         </div>
 
         <div class="repo-grid">
           <a class="repo-card" href="https://github.com/aegis-messenger/aegis-client" target="_blank" rel="noopener">
-            <div class="repo-head">
-              <strong>aegis-client</strong>
-              <span class="lang-pill">Flutter · Rust</span>
-            </div>
-            <p>Cross-platform 1.0.0 client with libsignal Rust FFI, OpenMLS, AMOLED/Icon Packs, and Dart Plugin SDK.</p>
+            <div class="repo-head"><strong>aegis-client</strong><span class="lang-pill">Flutter · Rust</span></div>
+            <p>Native Android, Linux, Windows, macOS &amp; iOS client with libsignal Rust FFI, OpenMLS, Squircle/AMOLED UI, and Dart Plugin SDK.</p>
             <span class="repo-link">github.com/aegis-messenger/aegis-client ↗</span>
           </a>
-
           <a class="repo-card" href="https://github.com/aegis-messenger/aegis-node" target="_blank" rel="noopener">
-            <div class="repo-head">
-              <strong>aegis-node</strong>
-              <span class="lang-pill">Python · SQLite</span>
-            </div>
-            <p>Decentralized 1.0.0 archive node with API v1, WebSocket /ws topic push, persistent X3DH PreKeys, and DoS protection.</p>
+            <div class="repo-head"><strong>aegis-node</strong><span class="lang-pill">Python · SQLite</span></div>
+            <p>Decentralized archive node with PoW ledger, WebSocket /ws, SQLite PreKeyStore, Email/Phone OTP anti-Sybil, and security headers.</p>
             <span class="repo-link">github.com/aegis-messenger/aegis-node ↗</span>
           </a>
-
           <a class="repo-card" href="https://github.com/aegis-messenger/official-nodes" target="_blank" rel="noopener">
-            <div class="repo-head">
-              <strong>official-nodes</strong>
-              <span class="lang-pill">Directory</span>
-            </div>
-            <p>Official public node directory (<code>nodes.json</code>) used by Aegis clients for automatic node discovery and failover.</p>
+            <div class="repo-head"><strong>official-nodes</strong><span class="lang-pill">Directory</span></div>
+            <p>Verified public node directory (<code>nodes.json</code>) for automatic client discovery and failover.</p>
             <span class="repo-link">github.com/aegis-messenger/official-nodes ↗</span>
           </a>
-
           <a class="repo-card" href="https://github.com/aegis-messenger/aegis-bots" target="_blank" rel="noopener">
-            <div class="repo-head">
-              <strong>aegis-bots</strong>
-              <span class="lang-pill">Bots · Docs</span>
-            </div>
-            <p>Bot framework, protocol documentation, and community extension templates for the Aegis network.</p>
+            <div class="repo-head"><strong>aegis-bots</strong><span class="lang-pill">Bots · Docs</span></div>
+            <p>Bot framework, protocol documentation, and extension templates for the Aegis ecosystem.</p>
             <span class="repo-link">github.com/aegis-messenger/aegis-bots ↗</span>
           </a>
         </div>
 
         <div class="quickstart-panel">
           <div class="qs-head">
-            <span>QUICKSTART · LAUNCH A LOCAL ARCHIVE NODE</span>
+            <span>QUICKSTART · LAUNCH YOUR OWN ARCHIVE NODE</span>
             <button class="copy-btn" data-copy="git clone https://github.com/aegis-messenger/aegis-node.git && cd aegis-node && python3 -m venv .aegis-venv && . .aegis-venv/bin/activate && pip install -r requirements.txt && python -m node --data .aegis-a --port 8787 --mine 2" type="button">Copy command</button>
           </div>
           <pre><code>git clone https://github.com/aegis-messenger/aegis-node.git
@@ -386,26 +337,18 @@ python -m node --data .aegis-a --port 8787 --mine 2</code></pre>
           <span class="kicker">FAQ</span>
           <h2>Common questions</h2>
         </div>
-
         <div class="faq-stack">
           <details class="faq-card" open>
-            <summary>How does Aegis combine libsignal and OpenMLS?</summary>
-            <p>1:1 direct chats use <code>libsignal-protocol v0.99.4</code> (PQXDH/X3DH + Double Ratchet + 60-digit Safety Numbers) compiled in Rust and exposed via FFI to Flutter. Group chats run on OpenMLS for efficient multi-device key rotation.</p>
+            <summary>Can two people ever generate the same 24 recovery words?</summary>
+            <p>No. 24 BIP-39 words represent 256 bits of entropy (1.15 × 10⁷⁷ combinations — comparable to the number of atoms in the observable universe). The collision probability is mathematically negligible.</p>
           </details>
-
           <details class="faq-card">
-            <summary>Do I need a phone number, email, or central server?</summary>
-            <p>No. Your account is derived locally from 24 BIP-39 words using HKDF-SHA256 domain separation. You can connect to any community node listed in <code>official-nodes</code> or host your own <code>aegis-node</code>.</p>
+            <summary>How does Email / Phone OTP work without hurting privacy?</summary>
+            <p>Nodes store only a salted hash <code>SHA-256(pepper || contact)</code> in local SQLite to enforce one-contact-per-account anti-Sybil protection. Plaintext emails and phone numbers are never published on-chain.</p>
           </details>
-
           <details class="faq-card">
-            <summary>How are plugins isolated from sensitive cryptographic material?</summary>
-            <p>Plugins are built against <code>packages/aegis_plugin_sdk</code> and run through a capability-checked host. They only receive explicitly granted permissions (such as slash commands or text formatting) and never gain access to keys, 24-word phrases, or encrypted stores.</p>
-          </details>
-
-          <details class="faq-card">
-            <summary>Why is Aegis licensed under GNU AGPLv3, and has it been audited?</summary>
-            <p>AGPLv3 ensures full license compatibility with <code>libsignal-protocol</code> and guarantees that network modifications remain open source. Aegis 1.0.0 is currently a testnet release (<code>aegis-lab-1</code>) and has not yet undergone an independent third-party security audit.</p>
+            <summary>Has Aegis 1.1.0 completed an independent security audit?</summary>
+            <p>Not yet. Aegis 1.1.0 is an open-source AGPLv3 release on <code>aegis-lab-1</code> with a published STRIDE threat model and <code>SECURITY.md</code>, awaiting an independent third-party audit before high-risk production use.</p>
           </details>
         </div>
       </div>
@@ -416,10 +359,11 @@ python -m node --data .aegis-a --port 8787 --mine 2</code></pre>
     <div class="wrap">
       <div class="footer-row">
         <div class="footer-brand">
-          <strong>AEGIS MESSENGER 1.0.0</strong>
+          <strong>AEGIS MESSENGER 1.1.0</strong>
           <span>GNU AGPLv3 · Open Source</span>
         </div>
         <div class="footer-links">
+          <a href="./web/">Web App</a>
           <a href="https://github.com/aegis-messenger/aegis-client" target="_blank" rel="noopener">aegis-client</a>
           <a href="https://github.com/aegis-messenger/aegis-node" target="_blank" rel="noopener">aegis-node</a>
           <a href="https://github.com/aegis-messenger/official-nodes" target="_blank" rel="noopener">official-nodes</a>
@@ -427,7 +371,7 @@ python -m node --data .aegis-a --port 8787 --mine 2</code></pre>
         </div>
       </div>
       <p class="footer-legal">
-        Aegis is an independent open-source project and is not affiliated with Signal Messenger LLC or Telegram FZ-LLC. All protocol implementations are original or use openly licensed libraries (libsignal-protocol AGPLv3, OpenMLS).
+        Aegis is an independent open-source project and is not affiliated with Signal Messenger LLC or Telegram FZ-LLC.
       </p>
     </div>
   </footer>
