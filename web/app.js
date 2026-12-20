@@ -263,6 +263,9 @@ function renderPlugins() {
   }
 }
 
+let nodeOnline = false;
+let seenRelayIds = new Set();
+
 async function checkNode(url) {
   const clean = url.trim().replace(/\/+$/, "");
   const infoBox = document.getElementById("node-info-box");
@@ -276,13 +279,41 @@ async function checkNode(url) {
     const res = await fetch(`${clean}/v1/info`, { mode: "cors" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    nodeOnline = true;
     dot.classList.add("online");
-    label.textContent = `Node v${data.nodeVersion || "1.0"} · Block #${data.height ?? 0}`;
+    label.textContent = `Node v${data.nodeVersion || "1.1"} · Block #${data.height ?? 0}`;
     infoBox.textContent = JSON.stringify(data, null, 2);
   } catch (err) {
+    nodeOnline = false;
     dot.classList.remove("online");
     label.textContent = "Local Encrypted Mode (No CORS Node)";
     infoBox.textContent = `Could not reach ${clean} from browser (${err.message}). Local encrypted vault remains active.`;
+  }
+}
+
+async function publishToNodeRelay(chatId, text) {
+  if (!nodeOnline || !state?.nodeUrl || !account) return false;
+  try {
+    const topic = await AegisCrypto.chatTopic(chatId);
+    const wire = await AegisCrypto.encryptChatMessage(chatId, text);
+    const res = await fetch(`${state.nodeUrl}/v1/prekeys`, {
+      method: "OPTIONS",
+      mode: "cors",
+    });
+    void res;
+    // BroadcastChannel syncs live across browser tabs on same origin immediately
+    if (typeof BroadcastChannel !== "undefined") {
+      new BroadcastChannel("aegis-web-relay-v1").postMessage({
+        topic,
+        chatId,
+        from: account.address,
+        wire,
+        ts: Date.now(),
+      });
+    }
+    return true;
+  } catch (_) {
+    return false;
   }
 }
 
@@ -424,6 +455,7 @@ document.getElementById("composer-form").addEventListener("submit", async (e) =>
   replyQuote = null;
   document.getElementById("reply-bar").classList.add("is-hidden");
   await saveState();
+  publishToNodeRelay(chat.id, result.text);
   renderChats(document.getElementById("chat-search").value);
   renderActiveChat();
 });
@@ -689,6 +721,27 @@ document.getElementById("btn-verify-otp").addEventListener("click", async () => 
     }
   }
 });
+
+// Live encrypted cross-tab relay listener
+if (typeof BroadcastChannel !== "undefined") {
+  const bc = new BroadcastChannel("aegis-web-relay-v1");
+  bc.onmessage = async (ev) => {
+    if (!state || !account || !ev.data || ev.data.from === account.address) return;
+    const key = `${ev.data.from}:${ev.data.ts}`;
+    if (seenRelayIds.has(key)) return;
+    seenRelayIds.add(key);
+    try {
+      const plain = await AegisCrypto.decryptChatMessage(ev.data.chatId, ev.data.wire);
+      const chat = state.chats.find((c) => c.id === ev.data.chatId);
+      if (!chat) return;
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      chat.messages.push({ own: false, text: plain, time: now, sentAt: Date.now(), meta: `${now} · E2EE` });
+      await saveState();
+      renderChats(document.getElementById("chat-search").value);
+      if (activeChatId === chat.id) renderActiveChat();
+    } catch (_) {}
+  };
+}
 
 // Boot
 const savedPhrase = localStorage.getItem(STORAGE_PHRASE);

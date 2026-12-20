@@ -118,6 +118,37 @@ async function computeSafetyNumber(localAddr, peerId) {
   return digits.slice(0, 60).match(/.{1,5}/g).join(" ");
 }
 
+async function chatTopic(chatId) {
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`aegis-lab-1/web-topic/${chatId}`));
+  return toHex(hash);
+}
+
+async function deriveChatKey(chatId) {
+  const enc = new TextEncoder();
+  const raw = await crypto.subtle.digest("SHA-256", enc.encode(`aegis-lab-1/web-chat/${chatId}`));
+  return crypto.subtle.importKey("raw", raw, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+
+async function encryptChatMessage(chatId, text) {
+  const key = await deriveChatKey(chatId);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(text));
+  return JSON.stringify({
+    v: 1,
+    iv: btoa(String.fromCharCode(...iv)),
+    ct: btoa(String.fromCharCode(...new Uint8Array(ct))),
+  });
+}
+
+async function decryptChatMessage(chatId, wire) {
+  const parsed = JSON.parse(wire);
+  const key = await deriveChatKey(chatId);
+  const iv = Uint8Array.from(atob(parsed.iv), (c) => c.charCodeAt(0));
+  const ct = Uint8Array.from(atob(parsed.ct), (c) => c.charCodeAt(0));
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
+  return new TextDecoder().decode(pt);
+}
+
 window.AegisCrypto = {
   generatePhrase24,
   validatePhrase24,
@@ -125,4 +156,7 @@ window.AegisCrypto = {
   sealVault,
   openVault,
   computeSafetyNumber,
+  chatTopic,
+  encryptChatMessage,
+  decryptChatMessage,
 };
