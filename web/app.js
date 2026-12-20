@@ -537,6 +537,47 @@ document.getElementById("newchat-form").addEventListener("submit", async (e) => 
   renderActiveChat();
 });
 
+// Right Info Panel & Emoji Picker
+const infoSidebar = document.getElementById("info-sidebar");
+const refreshInfoPanel = async () => {
+  const chat = state.chats.find((c) => c.id === activeChatId);
+  if (!chat || !account) return;
+  document.getElementById("info-avatar").textContent = initials(chat.name);
+  document.getElementById("info-name").textContent = chat.name;
+  document.getElementById("info-proto").textContent = chat.sub;
+  document.getElementById("info-safety").textContent =
+    await AegisCrypto.computeSafetyNumber(account.address, chat.id);
+};
+const toggleInfo = async (force) => {
+  const show = typeof force === "boolean" ? force : infoSidebar.classList.contains("is-hidden");
+  infoSidebar.classList.toggle("is-hidden", !show);
+  if (show) await refreshInfoPanel();
+};
+document.getElementById("btn-info-panel").addEventListener("click", () => toggleInfo());
+document.getElementById("btn-toggle-info").addEventListener("click", () => toggleInfo());
+document.getElementById("btn-close-info").addEventListener("click", () => toggleInfo(false));
+
+document.getElementById("btn-clear-chat").addEventListener("click", async () => {
+  const chat = state.chats.find((c) => c.id === activeChatId);
+  if (!chat || !confirm(`Clear local messages in "${chat.name}"?`)) return;
+  chat.messages = [];
+  await saveState();
+  renderChats();
+  renderActiveChat();
+});
+
+const emojiPopover = document.getElementById("emoji-popover");
+document.getElementById("btn-emoji").addEventListener("click", () => {
+  emojiPopover.classList.toggle("is-hidden");
+});
+emojiPopover.querySelectorAll(".em-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    const inp = document.getElementById("composer-input");
+    inp.value += b.textContent;
+    inp.focus();
+  });
+});
+
 // Slide-out left drawer
 const drawer = document.getElementById("nav-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");

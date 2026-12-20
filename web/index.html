@@ -111,7 +111,7 @@
 
     <section class="chat-pane">
       <header class="chat-header">
-        <div class="chat-peer">
+        <div class="chat-peer" id="btn-toggle-info" style="cursor:pointer;" title="Chat info">
           <div id="active-avatar" class="avatar">SN</div>
           <div>
             <div id="active-title" class="peer-title">Saved Notes</div>
@@ -122,11 +122,29 @@
           <button id="btn-safety" class="hdr-icon-btn" type="button" title="Verify 60-digit Safety Number">
             <span id="icon-lock">🛡</span>
           </button>
+          <button id="btn-info-panel" class="hdr-icon-btn" type="button" title="Chat Info">ⓘ</button>
           <button id="btn-open-settings" class="hdr-icon-btn" type="button" title="Settings">⚙</button>
         </div>
       </header>
 
+      <div id="pinned-bar" class="pinned-bar">
+        <div class="pinned-accent"></div>
+        <div class="pinned-text">
+          <strong>Pinned · Aegis 1.0.0</strong>
+          <span id="pinned-snippet">End-to-end encrypted · Click any message to quote-reply or type /calc 256 * 4</span>
+        </div>
+      </div>
+
       <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div id="emoji-popover" class="emoji-popover is-hidden">
+        <button type="button" class="em-btn">😀</button><button type="button" class="em-btn">🔥</button>
+        <button type="button" class="em-btn">👍</button><button type="button" class="em-btn">❤️</button>
+        <button type="button" class="em-btn">🎉</button><button type="button" class="em-btn">🔐</button>
+        <button type="button" class="em-btn">⚡</button><button type="button" class="em-btn">🚀</button>
+        <button type="button" class="em-btn">😎</button><button type="button" class="em-btn">👋</button>
+        <button type="button" class="em-btn">✅</button><button type="button" class="em-btn">🛡️</button>
+      </div>
 
       <div id="reply-bar" class="reply-bar is-hidden">
         <div class="reply-bar-line"></div>
@@ -140,9 +158,31 @@
       <form id="composer-form" class="composer">
         <button id="btn-plugins-quick" class="comp-btn" type="button" title="Plugins (/calc)">🧩</button>
         <input id="composer-input" type="text" class="composer-input" placeholder="Write a message..." autocomplete="off">
+        <button id="btn-emoji" class="comp-btn" type="button" title="Emoji">😊</button>
         <button id="btn-send" class="send-btn" type="submit" title="Send">➤</button>
       </form>
     </section>
+
+    <!-- Right Chat Info Panel (Telegram Web K/A style) -->
+    <aside id="info-sidebar" class="info-sidebar is-hidden" aria-label="Chat Info">
+      <header class="info-head">
+        <strong>Chat Info</strong>
+        <button id="btn-close-info" class="hdr-icon-btn" type="button">✕</button>
+      </header>
+      <div class="info-profile">
+        <div id="info-avatar" class="info-avatar">SN</div>
+        <h3 id="info-name">Saved Notes</h3>
+        <span id="info-proto" class="info-proto">AES-256-GCM Local Vault</span>
+      </div>
+      <div class="info-section">
+        <label>60-DIGIT SAFETY NUMBER</label>
+        <code id="info-safety" class="mono-box">Computing...</code>
+      </div>
+      <div class="info-section">
+        <label>ACTIONS</label>
+        <button id="btn-clear-chat" class="btn-secondary btn-sm" type="button" style="width:100%;">Clear Local History</button>
+      </div>
+    </aside>
   </div>
 
   <!-- Settings Modal -->

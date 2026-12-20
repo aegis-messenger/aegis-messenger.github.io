@@ -144,7 +144,7 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; }
 .error-msg { color: #f87171; font-size: 13px; margin-top: 8px; }
 
 /* Main Shell */
-.app-shell { display: grid; grid-template-columns: 330px 1fr; height: 100vh; }
+.app-shell { display: grid; grid-template-columns: 330px 1fr auto; height: 100vh; }
 
 .sidebar {
   position: relative; display: flex; flex-direction: column;
@@ -337,6 +337,47 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; }
   font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer;
 }
 
+.pinned-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 16px; background: var(--sidebar); border-bottom: 1px solid var(--divider);
+}
+.pinned-accent { width: 2.5px; height: 26px; border-radius: 2px; background: var(--accent); }
+.pinned-text { min-width: 0; flex: 1; }
+.pinned-text strong { display: block; font-size: 12px; color: var(--accent); }
+.pinned-text span { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.emoji-popover {
+  display: flex; gap: 4px; flex-wrap: wrap; padding: 8px 12px;
+  background: var(--sidebar); border-top: 1px solid var(--divider);
+}
+.em-btn {
+  width: 34px; height: 34px; border-radius: 8px; border: none;
+  background: transparent; font-size: 19px; cursor: pointer;
+}
+.em-btn:hover { background: var(--hover); }
+
+.info-sidebar {
+  width: 300px; background: var(--sidebar); border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+.info-head {
+  height: 56px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px; border-bottom: 1px solid var(--divider);
+}
+.info-profile { text-align: center; padding: 24px 16px 16px; border-bottom: 1px solid var(--divider); }
+.info-avatar {
+  width: 72px; height: 72px; border-radius: 24px; margin: 0 auto 12px;
+  display: grid; place-items: center; font-size: 24px; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #5ca0e6, #3574b8);
+}
+.info-profile h3 { font-size: 16px; margin-bottom: 4px; }
+.info-proto { font-size: 12px; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+.info-section { padding: 14px 16px; border-bottom: 1px solid var(--divider); }
+.info-section label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.05em; }
+
+@media (max-width: 960px) {
+  .info-sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 45; box-shadow: -8px 0 30px rgba(0,0,0,0.45); }
+}
 @media (max-width: 760px) {
   .app-shell { grid-template-columns: 1fr; }
   .sidebar { display: none; }
