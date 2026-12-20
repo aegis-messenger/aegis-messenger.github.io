@@ -60,7 +60,7 @@ function defaultState() {
         messages: [
           {
             own: false,
-            text: "Welcome to Aegis Web 1.0.0! Messages here are encrypted locally with your 24-word derived AES-256-GCM key. Try typing /calc 256 * 4 or open Settings to customize AMOLED, Icon Packs, and Nodes.",
+            text: "Welcome to Aegis Web 1.1.0! Messages here are encrypted locally with your 24-word derived AES-256-GCM key. Try typing /calc 256 * 4 or open Settings to customize AMOLED, Icon Packs, and Nodes.",
             meta: "Encrypted Vault",
           },
         ],
@@ -73,7 +73,7 @@ function defaultState() {
         messages: [
           {
             own: false,
-            text: "Hey! Verify our 60-digit Safety Number in the header. You can also connect your local Aegis Node 1.0.0 in Settings -> Nodes.",
+            text: "Hey! Verify our 60-digit Safety Number in the header. You can also connect your local Aegis Node 1.1.0 in Settings -> Nodes.",
             meta: "PQXDH Verified",
           },
         ],
@@ -86,7 +86,7 @@ function defaultState() {
         messages: [
           {
             own: false,
-            text: "Aegis 1.0.0 is live across aegis-client, aegis-node, official-nodes, and aegis-bots under GNU AGPLv3.",
+            text: "Aegis 1.1.0 is live across aegis-client, aegis-node, official-nodes, and aegis-bots under GNU AGPLv3.",
             meta: "OpenMLS",
           },
         ],
