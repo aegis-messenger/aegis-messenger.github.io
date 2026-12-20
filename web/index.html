@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="Cobalt" data-density="comfortable" data-icons="material">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aegis Web 1.0.0 — Decentralized Messenger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web.css">
+</head>
+<body>
+  <!-- Onboarding / Account Creation & 24-Word Restore -->
+  <div id="onboarding" class="onboarding is-hidden">
+    <div class="onb-card">
+      <div class="onb-brand">
+        <span class="onb-emblem">◈</span>
+        <div>
+          <h1>AEGIS WEB <span class="ver">1.0.0</span></h1>
+          <p>Hybrid Decentralized Messenger · Client-Side Web Crypto</p>
+        </div>
+      </div>
+
+      <div id="onb-home" class="onb-step">
+        <p class="onb-desc">
+          Your keys and encrypted vault stay strictly in your browser. No phone number, no email, no central account server.
+        </p>
+        <div class="onb-actions">
+          <button id="btn-create-acc" class="btn-primary" type="button">Create New Account (24 Words)</button>
+          <button id="btn-open-restore" class="btn-secondary" type="button">Restore with 24 Words</button>
+        </div>
+        <a href="../" class="onb-back">← Back to aegis-messenger.github.io</a>
+      </div>
+
+      <div id="onb-create" class="onb-step is-hidden">
+        <h2>Save your 24 recovery words</h2>
+        <p class="onb-desc">Write these words down in order. Anyone with this phrase can decrypt your archive and control your account.</p>
+        <div id="phrase-grid" class="phrase-grid"></div>
+        <div class="onb-row">
+          <button id="btn-download-phrase" class="btn-secondary" type="button">Download aegis-recovery.txt</button>
+          <button id="btn-copy-phrase" class="btn-secondary" type="button">Copy Phrase</button>
+        </div>
+        <div class="onb-actions">
+          <button id="btn-finish-create" class="btn-primary" type="button">I Saved My Words — Enter Aegis</button>
+          <button id="btn-back-create" class="btn-text" type="button">Back</button>
+        </div>
+      </div>
+
+      <div id="onb-restore" class="onb-step is-hidden">
+        <h2>Restore with 24 words</h2>
+        <p class="onb-desc">Paste your 24 space-separated recovery words below.</p>
+        <textarea id="restore-input" class="input-area" rows="4" placeholder="word1 word2 word3 ..."></textarea>
+        <div id="restore-error" class="error-msg is-hidden"></div>
+        <div class="onb-actions">
+          <button id="btn-finish-restore" class="btn-primary" type="button">Restore Account</button>
+          <button id="btn-back-restore" class="btn-text" type="button">Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Web Messenger Shell -->
+  <div id="app" class="app-shell is-hidden">
+    <!-- Left Rail -->
+    <aside class="sidebar">
+      <header class="side-header">
+        <div class="side-brand">
+          <span class="side-logo">◈</span>
+          <strong>Aegis</strong>
+          <span class="pill-mini">1.0</span>
+        </div>
+        <div class="side-btns">
+          <button id="btn-new-chat" class="icon-btn" title="New chat" type="button">＋</button>
+          <button id="btn-open-settings" class="icon-btn" title="Settings" type="button">⚙</button>
+        </div>
+      </header>
+
+      <div class="search-wrap">
+        <input id="chat-search" type="search" class="search-input" placeholder="Search chats or @handles...">
+      </div>
+
+      <div id="chat-list" class="chat-list" role="listbox" aria-label="Chats"></div>
+
+      <footer class="side-footer">
+        <button id="btn-node-pill" class="node-status-btn" type="button">
+          <span id="node-dot" class="dot-status"></span>
+          <span id="node-label">Checking official-nodes...</span>
+        </button>
+      </footer>
+    </aside>
+
+    <!-- Main Chat Pane -->
+    <section class="chat-pane">
+      <header class="chat-header">
+        <div class="chat-peer">
+          <div id="active-avatar" class="avatar">SN</div>
+          <div>
+            <div id="active-title" class="peer-title">Saved Notes</div>
+            <div id="active-sub" class="peer-sub">AES-256-GCM Local Vault</div>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button id="btn-safety" class="btn-chip" type="button" title="Verify Safety Number">
+            <span id="icon-lock">🛡</span>
+            <span>Safety Number</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <form id="composer-form" class="composer">
+        <button id="btn-plugins-quick" class="icon-btn" type="button" title="Plugins (/calc)">🧩</button>
+        <input id="composer-input" type="text" class="composer-input" placeholder="Write a message or /calc 256 * 4..." autocomplete="off">
+        <button id="btn-send" class="send-btn" type="submit" title="Send">↑</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="modal-card">
+      <header class="modal-head">
+        <h2>Settings</h2>
+        <button id="btn-close-settings" class="icon-btn" type="button">✕</button>
+      </header>
+
+      <div class="modal-tabs">
+        <button class="mtab is-active" data-stab="appearance" type="button">Appearance</button>
+        <button class="mtab" data-stab="plugins" type="button">Plugins</button>
+        <button class="mtab" data-stab="nodes" type="button">Nodes</button>
+        <button class="mtab" data-stab="account" type="button">Account</button>
+      </div>
+
+      <!-- Appearance Tab -->
+      <div id="stab-appearance" class="modal-body">
+        <div class="field-group">
+          <label>Theme Mode</label>
+          <div class="chip-row" id="theme-chips">
+            <button class="chip" data-val="light" type="button">Light</button>
+            <button class="chip" data-val="dark" type="button">Dark</button>
+            <button class="chip" data-val="amoled" type="button">AMOLED Pure Black</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Accent Color</label>
+          <div class="chip-row" id="accent-chips">
+            <button class="chip" data-val="Cobalt" type="button">Cobalt</button>
+            <button class="chip" data-val="Jade" type="button">Jade</button>
+            <button class="chip" data-val="Ocean" type="button">Ocean</button>
+            <button class="chip" data-val="Violet" type="button">Violet</button>
+            <button class="chip" data-val="Rose" type="button">Rose</button>
+            <button class="chip" data-val="Amber" type="button">Amber</button>
+            <button class="chip" data-val="Mint" type="button">Mint</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Icon Pack</label>
+          <div class="chip-row" id="icon-chips">
+            <button class="chip" data-val="material" type="button">Material</button>
+            <button class="chip" data-val="solar" type="button">Solar</button>
+            <button class="chip" data-val="phosphor" type="button">Phosphor</button>
+            <button class="chip" data-val="outline" type="button">Outline</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Chat Density</label>
+          <div class="chip-row" id="density-chips">
+            <button class="chip" data-val="compact" type="button">Compact</button>
+            <button class="chip" data-val="comfortable" type="button">Comfortable</button>
+            <button class="chip" data-val="cozy" type="button">Cozy</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Bubble Radius: <span id="radius-val">18px</span></label>
+          <input id="radius-slider" type="range" min="10" max="24" step="2" value="18">
+        </div>
+
+        <div class="field-row">
+          <button id="btn-export-theme" class="btn-secondary" type="button">Copy .aegistheme JSON</button>
+          <button id="btn-import-theme" class="btn-secondary" type="button">Import .aegistheme JSON</button>
+        </div>
+      </div>
+
+      <!-- Plugins Tab -->
+      <div id="stab-plugins" class="modal-body is-hidden">
+        <p class="muted-note">Capability-based plugins run locally with explicit permissions and zero access to keys or recovery words.</p>
+        <div id="plugins-list" class="plugins-list"></div>
+      </div>
+
+      <!-- Nodes Tab -->
+      <div id="stab-nodes" class="modal-body is-hidden">
+        <p class="muted-note">Public directory: <code>aegis-messenger/official-nodes</code>. Enter any local or HTTPS Aegis Node 1.0.0 endpoint below.</p>
+        <div class="node-input-row">
+          <input id="node-url-input" type="url" class="text-input" placeholder="http://127.0.0.1:8787">
+          <button id="btn-connect-node" class="btn-primary btn-sm" type="button">Connect</button>
+        </div>
+        <div id="node-info-box" class="info-box">No node queried yet.</div>
+        <div class="field-group">
+          <label>Discovered Official Nodes</label>
+          <div id="discovered-nodes" class="discovered-list">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Account Tab -->
+      <div id="stab-account" class="modal-body is-hidden">
+        <div class="field-group">
+          <label>Account Address (SHA-256 / Ed25519 Derived)</label>
+          <code id="acc-address" class="mono-box"></code>
+        </div>
+        <div class="field-group">
+          <label>24-Word Recovery Phrase</label>
+          <div id="acc-phrase" class="mono-box is-blurred" title="Click to reveal"></div>
+        </div>
+        <div class="field-row">
+          <button id="btn-reveal-phrase" class="btn-secondary" type="button">Reveal / Hide Phrase</button>
+          <button id="btn-logout" class="btn-danger" type="button">Sign Out &amp; Wipe Local Vault</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Safety Number Modal -->
+  <div id="safety-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="Safety Number">
+    <div class="modal-card modal-sm">
+      <header class="modal-head">
+        <h2>Verify Safety Number</h2>
+        <button id="btn-close-safety" class="icon-btn" type="button">✕</button>
+      </header>
+      <div class="modal-body">
+        <p class="muted-note">Compare this 60-digit fingerprint with <strong id="safety-peer-name"></strong> to verify end-to-end encryption.</p>
+        <code id="safety-digits-box" class="safety-digits-box"></code>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Chat Modal -->
+  <div id="newchat-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="New Chat">
+    <div class="modal-card modal-sm">
+      <header class="modal-head">
+        <h2>Start New Chat</h2>
+        <button id="btn-close-newchat" class="icon-btn" type="button">✕</button>
+      </header>
+      <form id="newchat-form" class="modal-body">
+        <div class="field-group">
+          <label>Display Name or @handle</label>
+          <input id="newchat-name" type="text" class="text-input" placeholder="@bob" required>
+        </div>
+        <div class="field-group">
+          <label>Protocol</label>
+          <select id="newchat-proto" class="text-input">
+            <option value="signal">1:1 Double Ratchet + PQXDH</option>
+            <option value="mls">Group Chat (OpenMLS)</option>
+          </select>
+        </div>
+        <button class="btn-primary" type="submit">Create Chat</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="crypto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
