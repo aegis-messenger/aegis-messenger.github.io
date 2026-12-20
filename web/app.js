@@ -111,10 +111,7 @@ function applyAppearance() {
   root.style.setProperty("--bubble-radius", `${p.bubbleRadius}px`);
 
   const pack = ICON_PACKS[p.iconPack] || ICON_PACKS.material;
-  document.getElementById("icon-lock").textContent = pack.lock;
-  document.getElementById("btn-send").textContent = pack.send;
-  document.getElementById("btn-plugins-quick").textContent = pack.plugin;
-  document.getElementById("btn-open-settings").textContent = pack.settings;
+  void pack;
 
   const syncChips = (id, val) => {
     document.querySelectorAll(`#${id} .chip`).forEach((c) => {
@@ -643,15 +640,26 @@ emojiPopover.querySelectorAll(".em-btn").forEach((b) => {
   });
 });
 
-// Slide-out left drawer
+// Slide-out left drawer (smooth CSS transform)
 const drawer = document.getElementById("nav-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
 const toggleDrawer = (open) => {
-  drawer.classList.toggle("is-hidden", !open);
-  drawerBackdrop.classList.toggle("is-hidden", !open);
+  drawer.classList.toggle("is-open", open);
+  drawerBackdrop.classList.toggle("is-open", open);
 };
 document.getElementById("btn-drawer").addEventListener("click", () => toggleDrawer(true));
 drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+
+// Scroll-to-bottom FAB
+const msgEl = document.getElementById("messages");
+const scrollFab = document.getElementById("btn-scroll-down");
+msgEl.addEventListener("scroll", () => {
+  const dist = msgEl.scrollHeight - msgEl.scrollTop - msgEl.clientHeight;
+  scrollFab.classList.toggle("is-hidden", dist < 120);
+});
+scrollFab.addEventListener("click", () => {
+  msgEl.scrollTo({ top: msgEl.scrollHeight, behavior: "smooth" });
+});
 document.getElementById("d-new-chat").addEventListener("click", () => { toggleDrawer(false); newChatModal.classList.remove("is-hidden"); });
 document.getElementById("d-saved").addEventListener("click", () => { toggleDrawer(false); activeChatId = "saved"; renderChats(); renderActiveChat(); });
 document.getElementById("d-plugins").addEventListener("click", () => { toggleDrawer(false); openSettingsTab("plugins"); });
