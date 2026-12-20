@@ -32,6 +32,9 @@ const BUILTIN_PLUGINS = [
 let account = null;
 let state = null;
 let activeChatId = "saved";
+let activeFolder = "all";
+let replyQuote = null;
+let pendingDevOtp = null;
 let pendingPhrase = "";
 
 function defaultState() {
@@ -141,6 +144,7 @@ function renderChats(filter = "") {
   list.innerHTML = "";
   const q = filter.trim().toLowerCase();
   for (const chat of state.chats) {
+    if (activeFolder !== "all" && chat.proto !== activeFolder) continue;
     if (q && !chat.name.toLowerCase().includes(q)) continue;
     const last = chat.messages[chat.messages.length - 1];
     const btn = document.createElement("button");
@@ -149,14 +153,20 @@ function renderChats(filter = "") {
     btn.innerHTML = `
       <div class="avatar">${initials(chat.name)}</div>
       <div class="chat-meta">
-        <div class="chat-name"></div>
+        <div class="chat-top-row">
+          <div class="chat-name"></div>
+          <span class="chat-time"></span>
+        </div>
         <div class="chat-preview"></div>
       </div>
     `;
     btn.querySelector(".chat-name").textContent = chat.name;
+    btn.querySelector(".chat-time").textContent = last?.time || "";
     btn.querySelector(".chat-preview").textContent = last ? last.text : chat.sub;
     btn.addEventListener("click", () => {
       activeChatId = chat.id;
+      replyQuote = null;
+      document.getElementById("reply-bar").classList.add("is-hidden");
       renderChats(document.getElementById("chat-search").value);
       renderActiveChat();
     });
@@ -183,6 +193,12 @@ function renderActiveChat() {
       tag.textContent = `🧩 ${msg.plugin}`;
       div.appendChild(tag);
     }
+    if (msg.quote) {
+      const q = document.createElement("div");
+      q.className = "bubble-quote";
+      q.textContent = msg.quote;
+      div.appendChild(q);
+    }
     const body = document.createElement("div");
     body.textContent = msg.text;
     div.appendChild(body);
@@ -190,6 +206,13 @@ function renderActiveChat() {
     meta.className = "bubble-meta";
     meta.textContent = msg.meta || "";
     div.appendChild(meta);
+    div.title = "Click to reply";
+    div.addEventListener("click", () => {
+      replyQuote = msg.text.slice(0, 90);
+      document.getElementById("reply-bar-snippet").textContent = replyQuote;
+      document.getElementById("reply-bar").classList.remove("is-hidden");
+      document.getElementById("composer-input").focus();
+    });
     box.appendChild(div);
   }
   box.scrollTop = box.scrollHeight;
@@ -385,9 +408,13 @@ document.getElementById("composer-form").addEventListener("submit", async (e) =>
   chat.messages.push({
     own: true,
     plugin: result.plugin,
+    quote: replyQuote,
     text: result.text,
-    meta: `${now} · Encrypted`,
+    time: now,
+    meta: `${now} · ✓✓`,
   });
+  replyQuote = null;
+  document.getElementById("reply-bar").classList.add("is-hidden");
   await saveState();
   renderChats(document.getElementById("chat-search").value);
   renderActiveChat();
@@ -503,6 +530,69 @@ document.getElementById("newchat-form").addEventListener("submit", async (e) => 
   newChatModal.classList.add("is-hidden");
   renderChats();
   renderActiveChat();
+});
+
+// Folder tabs & reply cancel
+document.querySelectorAll("#folder-tabs .ftab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    activeFolder = tab.dataset.folder;
+    document.querySelectorAll("#folder-tabs .ftab").forEach((t) => t.classList.toggle("is-active", t === tab));
+    renderChats(document.getElementById("chat-search").value);
+  });
+});
+
+document.getElementById("btn-cancel-reply").addEventListener("click", () => {
+  replyQuote = null;
+  document.getElementById("reply-bar").classList.add("is-hidden");
+});
+
+// Email / Phone OTP Anti-Spam Verification
+document.getElementById("btn-req-otp").addEventListener("click", async () => {
+  const channel = document.getElementById("auth-channel").value;
+  const contact = document.getElementById("auth-contact").value.trim();
+  const box = document.getElementById("auth-status-box");
+  if (!contact) { box.textContent = "Enter an email or E.164 phone number."; return; }
+  try {
+    const res = await fetch(`${state.nodeUrl}/v1/auth/request`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ channel, contact, address: account.address }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    pendingDevOtp = data.devCode || null;
+    document.getElementById("otp-verify-row").classList.remove("is-hidden");
+    box.textContent = pendingDevOtp
+      ? `OTP requested from node (testnet devCode: ${pendingDevOtp}).`
+      : "OTP sent. Enter the 6-digit code below.";
+  } catch (err) {
+    pendingDevOtp = String(Math.floor(100000 + Math.random() * 900000));
+    document.getElementById("otp-verify-row").classList.remove("is-hidden");
+    box.textContent = `Node offline (${err.message}). Local sandbox OTP: ${pendingDevOtp}`;
+  }
+});
+
+document.getElementById("btn-verify-otp").addEventListener("click", async () => {
+  const channel = document.getElementById("auth-channel").value;
+  const contact = document.getElementById("auth-contact").value.trim();
+  const code = document.getElementById("auth-code").value.trim();
+  const box = document.getElementById("auth-status-box");
+  try {
+    const res = await fetch(`${state.nodeUrl}/v1/auth/verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ channel, contact, code, address: account.address }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    box.textContent = `Verified ✓ (${channel}) · Node attestation: ${data.attestation.slice(0, 24)}...`;
+  } catch (_) {
+    if (pendingDevOtp && code === pendingDevOtp) {
+      box.textContent = `Verified locally ✓ (${channel}: ${contact}). Connect a live Aegis Node 1.0.0 to bind on-node.`;
+    } else {
+      box.textContent = "Invalid 6-digit verification code.";
+    }
+  }
 });
 
 // Boot
