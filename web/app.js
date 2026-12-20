@@ -410,13 +410,16 @@ document.getElementById("composer-form").addEventListener("submit", async (e) =>
   if (!chat) return;
   const result = runPlugins(raw);
   const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const ttl = Number(chat.ttl || 0);
   chat.messages.push({
     own: true,
     plugin: result.plugin,
     quote: replyQuote,
     text: result.text,
     time: now,
-    meta: `${now} · ✓✓`,
+    sentAt: Date.now(),
+    ttl,
+    meta: ttl > 0 ? `${now} · ⏱${ttl}s · ✓✓` : `${now} · ✓✓`,
   });
   replyQuote = null;
   document.getElementById("reply-bar").classList.add("is-hidden");
@@ -565,6 +568,36 @@ document.getElementById("btn-clear-chat").addEventListener("click", async () => 
   renderChats();
   renderActiveChat();
 });
+
+document.getElementById("btn-panic-wipe").addEventListener("click", () => {
+  localStorage.clear();
+  sessionStorage.clear();
+  location.reload();
+});
+
+document.getElementById("info-ttl").addEventListener("change", async (e) => {
+  const chat = state.chats.find((c) => c.id === activeChatId);
+  if (!chat) return;
+  chat.ttl = Number(e.target.value);
+  await saveState();
+});
+
+// Automatic disappearing messages sweeper (runs every 5s)
+setInterval(async () => {
+  if (!state) return;
+  const now = Date.now();
+  let changed = false;
+  for (const chat of state.chats) {
+    const before = chat.messages.length;
+    chat.messages = chat.messages.filter((m) => !m.ttl || !m.sentAt || now - m.sentAt < m.ttl * 1000);
+    if (chat.messages.length !== before) changed = true;
+  }
+  if (changed) {
+    await saveState();
+    renderChats(document.getElementById("chat-search").value);
+    renderActiveChat();
+  }
+}, 5000);
 
 const emojiPopover = document.getElementById("emoji-popover");
 document.getElementById("btn-emoji").addEventListener("click", () => {

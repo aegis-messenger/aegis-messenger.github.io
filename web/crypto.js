@@ -75,10 +75,17 @@ async function deriveAccount(phrase) {
 
 async function sealVault(vaultKey, obj) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const data = new TextEncoder().encode(JSON.stringify(obj));
-  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, vaultKey, data);
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
+  // Fixed 4 KiB bucket padding so local storage size does not leak exact message length
+  const bucket = Math.ceil((4 + raw.length) / 4096) * 4096;
+  const padded = new Uint8Array(bucket);
+  new DataView(padded.buffer).setUint32(0, raw.length, false);
+  padded.set(raw, 4);
+  crypto.getRandomValues(padded.subarray(4 + raw.length));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, vaultKey, padded);
+  padded.fill(0);
   return JSON.stringify({
-    v: 1,
+    v: 2,
     iv: btoa(String.fromCharCode(...iv)),
     ct: btoa(String.fromCharCode(...new Uint8Array(ct))),
   });
@@ -88,7 +95,12 @@ async function openVault(vaultKey, raw) {
   const parsed = JSON.parse(raw);
   const iv = Uint8Array.from(atob(parsed.iv), (c) => c.charCodeAt(0));
   const ct = Uint8Array.from(atob(parsed.ct), (c) => c.charCodeAt(0));
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, vaultKey, ct);
+  const pt = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, vaultKey, ct));
+  if (parsed.v === 2) {
+    const len = new DataView(pt.buffer).getUint32(0, false);
+    const slice = pt.subarray(4, 4 + len);
+    return JSON.parse(new TextDecoder().decode(slice));
+  }
   return JSON.parse(new TextDecoder().decode(pt));
 }
 

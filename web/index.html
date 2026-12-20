@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'">
   <title>Aegis Web 1.0.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,8 +180,18 @@
         <code id="info-safety" class="mono-box">Computing...</code>
       </div>
       <div class="info-section">
+        <label>DISAPPEARING MESSAGES</label>
+        <select id="info-ttl" class="text-input">
+          <option value="0">Off</option>
+          <option value="30">30 seconds</option>
+          <option value="300">5 minutes</option>
+          <option value="3600">1 hour</option>
+        </select>
+      </div>
+      <div class="info-section">
         <label>ACTIONS</label>
-        <button id="btn-clear-chat" class="btn-secondary btn-sm" type="button" style="width:100%;">Clear Local History</button>
+        <button id="btn-clear-chat" class="btn-secondary btn-sm" type="button" style="width:100%;margin-bottom:8px;">Clear Local History</button>
+        <button id="btn-panic-wipe" class="btn-danger btn-sm" type="button" style="width:100%;">Panic Wipe Local Vault</button>
       </div>
     </aside>
   </div>
