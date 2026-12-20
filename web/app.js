@@ -41,10 +41,10 @@ function defaultState() {
   return {
     prefs: {
       theme: "dark",
-      accent: "Cobalt",
+      accent: "Sky",
       iconPack: "material",
       density: "comfortable",
-      bubbleRadius: 18,
+      bubbleRadius: 14,
     },
     plugins: {
       "aegis.builtin.calc": true,
@@ -184,6 +184,10 @@ function renderActiveChat() {
 
   const box = document.getElementById("messages");
   box.innerHTML = "";
+  const datePill = document.createElement("div");
+  datePill.className = "date-pill";
+  datePill.textContent = "Today";
+  box.appendChild(datePill);
   for (const msg of chat.messages) {
     const div = document.createElement("div");
     div.className = `bubble ${msg.plugin ? "bubble-plugin" : msg.own ? "bubble-out" : "bubble-in"}`;
@@ -327,6 +331,7 @@ async function enterApp(phrase) {
   document.getElementById("onboarding").classList.add("is-hidden");
   document.getElementById("app").classList.remove("is-hidden");
   document.getElementById("acc-address").textContent = account.address;
+  document.getElementById("drawer-addr").textContent = `${account.address.slice(0, 14)}…${account.address.slice(-8)}`;
   document.getElementById("acc-phrase").textContent = account.phrase;
   document.getElementById("node-url-input").value = state.nodeUrl || "http://127.0.0.1:8787";
 
@@ -531,6 +536,22 @@ document.getElementById("newchat-form").addEventListener("submit", async (e) => 
   renderChats();
   renderActiveChat();
 });
+
+// Slide-out left drawer
+const drawer = document.getElementById("nav-drawer");
+const drawerBackdrop = document.getElementById("drawer-backdrop");
+const toggleDrawer = (open) => {
+  drawer.classList.toggle("is-hidden", !open);
+  drawerBackdrop.classList.toggle("is-hidden", !open);
+};
+document.getElementById("btn-drawer").addEventListener("click", () => toggleDrawer(true));
+drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+document.getElementById("d-new-chat").addEventListener("click", () => { toggleDrawer(false); newChatModal.classList.remove("is-hidden"); });
+document.getElementById("d-saved").addEventListener("click", () => { toggleDrawer(false); activeChatId = "saved"; renderChats(); renderActiveChat(); });
+document.getElementById("d-plugins").addEventListener("click", () => { toggleDrawer(false); openSettingsTab("plugins"); });
+document.getElementById("d-nodes").addEventListener("click", () => { toggleDrawer(false); openSettingsTab("nodes"); });
+document.getElementById("d-appearance").addEventListener("click", () => { toggleDrawer(false); openSettingsTab("appearance"); });
+document.getElementById("d-account").addEventListener("click", () => { toggleDrawer(false); openSettingsTab("account"); });
 
 // Folder tabs & reply cancel
 document.querySelectorAll("#folder-tabs .ftab").forEach((tab) => {

@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-accent="Cobalt" data-density="comfortable" data-icons="material">
+<html lang="en" data-theme="dark" data-accent="Sky" data-density="comfortable" data-icons="material">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aegis Web 1.0.0 — Decentralized Messenger</title>
+  <title>Aegis Web 1.0.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="web.css">
 </head>
 <body>
-  <!-- Onboarding / Account Creation & 24-Word Restore -->
+  <!-- Onboarding -->
   <div id="onboarding" class="onboarding is-hidden">
     <div class="onb-card">
       <div class="onb-brand">
         <span class="onb-emblem">◈</span>
         <div>
-          <h1>AEGIS WEB <span class="ver">1.0.0</span></h1>
-          <p>Hybrid Decentralized Messenger · Client-Side Web Crypto</p>
+          <h1>Aegis Web <span class="ver">1.0.0</span></h1>
+          <p>Decentralized Encrypted Messenger · Client-Side Web Crypto</p>
         </div>
       </div>
 
       <div id="onb-home" class="onb-step">
         <p class="onb-desc">
-          Your keys and encrypted vault stay strictly in your browser. No phone number, no email, no central account server.
+          Your 24-word keys and AES-256-GCM vault stay strictly on your device. Connect to any Aegis Node 1.0.0 or use local encrypted mode.
         </p>
         <div class="onb-actions">
           <button id="btn-create-acc" class="btn-primary" type="button">Create New Account (24 Words)</button>
@@ -34,14 +34,14 @@
 
       <div id="onb-create" class="onb-step is-hidden">
         <h2>Save your 24 recovery words</h2>
-        <p class="onb-desc">Write these words down in order. Anyone with this phrase can decrypt your archive and control your account.</p>
+        <p class="onb-desc">Write these words down in order. Anyone with this phrase can decrypt your archive.</p>
         <div id="phrase-grid" class="phrase-grid"></div>
         <div class="onb-row">
           <button id="btn-download-phrase" class="btn-secondary" type="button">Download aegis-recovery.txt</button>
           <button id="btn-copy-phrase" class="btn-secondary" type="button">Copy Phrase</button>
         </div>
         <div class="onb-actions">
-          <button id="btn-finish-create" class="btn-primary" type="button">I Saved My Words — Enter Aegis</button>
+          <button id="btn-finish-create" class="btn-primary" type="button">I Saved My Words — Start Messaging</button>
           <button id="btn-back-create" class="btn-text" type="button">Back</button>
         </div>
       </div>
@@ -59,27 +59,38 @@
     </div>
   </div>
 
-  <!-- Main Web Messenger Shell -->
+  <!-- Slide-out Left Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop is-hidden"></div>
+  <aside id="nav-drawer" class="nav-drawer is-hidden" aria-label="Navigation menu">
+    <div class="drawer-profile">
+      <div class="drawer-avatar" id="drawer-avatar">AE</div>
+      <div class="drawer-name">Aegis Account</div>
+      <div class="drawer-addr" id="drawer-addr">0x...</div>
+    </div>
+    <nav class="drawer-menu">
+      <button class="drawer-item" id="d-new-chat" type="button"><span>✎</span> New Chat / Group</button>
+      <button class="drawer-item" id="d-saved" type="button"><span>★</span> Saved Notes</button>
+      <button class="drawer-item" id="d-plugins" type="button"><span>🧩</span> Plugins</button>
+      <button class="drawer-item" id="d-nodes" type="button"><span>◎</span> Nodes &amp; Tor</button>
+      <button class="drawer-item" id="d-appearance" type="button"><span>◐</span> Appearance &amp; AMOLED</button>
+      <button class="drawer-item" id="d-account" type="button"><span>🛡</span> Account &amp; OTP Verification</button>
+    </nav>
+    <div class="drawer-foot">
+      <span>Aegis Web v1.0.0 · AGPLv3</span>
+    </div>
+  </aside>
+
+  <!-- Main Classic 2-Column Messenger Shell -->
   <div id="app" class="app-shell is-hidden">
-    <!-- Left Rail -->
     <aside class="sidebar">
-      <header class="side-header">
-        <div class="side-brand">
-          <span class="side-logo">◈</span>
-          <strong>Aegis</strong>
-          <span class="pill-mini">1.0</span>
-        </div>
-        <div class="side-btns">
-          <button id="btn-new-chat" class="icon-btn" title="New chat" type="button">＋</button>
-          <button id="btn-open-settings" class="icon-btn" title="Settings" type="button">⚙</button>
+      <header class="side-top">
+        <button id="btn-drawer" class="menu-btn" title="Menu" type="button">☰</button>
+        <div class="search-pill-wrap">
+          <input id="chat-search" type="search" class="search-pill" placeholder="Search">
         </div>
       </header>
 
-      <div class="search-wrap">
-        <input id="chat-search" type="search" class="search-input" placeholder="Search chats or @handles...">
-      </div>
-
-      <div class="folder-tabs" id="folder-tabs" role="tablist" aria-label="Chat folders">
+      <div class="folder-bar" id="folder-tabs" role="tablist" aria-label="Chat folders">
         <button class="ftab is-active" data-folder="all" type="button">All</button>
         <button class="ftab" data-folder="signal" type="button">Personal</button>
         <button class="ftab" data-folder="mls" type="button">Groups</button>
@@ -87,6 +98,8 @@
       </div>
 
       <div id="chat-list" class="chat-list" role="listbox" aria-label="Chats"></div>
+
+      <button id="btn-new-chat" class="fab-compose" title="New message" type="button">✎</button>
 
       <footer class="side-footer">
         <button id="btn-node-pill" class="node-status-btn" type="button">
@@ -96,7 +109,6 @@
       </footer>
     </aside>
 
-    <!-- Main Chat Pane -->
     <section class="chat-pane">
       <header class="chat-header">
         <div class="chat-peer">
@@ -107,10 +119,10 @@
           </div>
         </div>
         <div class="chat-header-actions">
-          <button id="btn-safety" class="btn-chip" type="button" title="Verify Safety Number">
+          <button id="btn-safety" class="hdr-icon-btn" type="button" title="Verify 60-digit Safety Number">
             <span id="icon-lock">🛡</span>
-            <span>Safety Number</span>
           </button>
+          <button id="btn-open-settings" class="hdr-icon-btn" type="button" title="Settings">⚙</button>
         </div>
       </header>
 
@@ -122,13 +134,13 @@
           <strong id="reply-bar-author">Reply</strong>
           <span id="reply-bar-snippet"></span>
         </div>
-        <button id="btn-cancel-reply" class="icon-btn" type="button" title="Cancel reply">✕</button>
+        <button id="btn-cancel-reply" class="hdr-icon-btn" type="button" title="Cancel reply">✕</button>
       </div>
 
       <form id="composer-form" class="composer">
-        <button id="btn-plugins-quick" class="icon-btn" type="button" title="Plugins (/calc)">🧩</button>
-        <input id="composer-input" type="text" class="composer-input" placeholder="Write a message or /calc 256 * 4..." autocomplete="off">
-        <button id="btn-send" class="send-btn" type="submit" title="Send">↑</button>
+        <button id="btn-plugins-quick" class="comp-btn" type="button" title="Plugins (/calc)">🧩</button>
+        <input id="composer-input" type="text" class="composer-input" placeholder="Write a message..." autocomplete="off">
+        <button id="btn-send" class="send-btn" type="submit" title="Send">➤</button>
       </form>
     </section>
   </div>
@@ -138,7 +150,7 @@
     <div class="modal-card">
       <header class="modal-head">
         <h2>Settings</h2>
-        <button id="btn-close-settings" class="icon-btn" type="button">✕</button>
+        <button id="btn-close-settings" class="hdr-icon-btn" type="button">✕</button>
       </header>
 
       <div class="modal-tabs">
@@ -148,27 +160,25 @@
         <button class="mtab" data-stab="account" type="button">Account</button>
       </div>
 
-      <!-- Appearance Tab -->
       <div id="stab-appearance" class="modal-body">
         <div class="field-group">
           <label>Theme Mode</label>
           <div class="chip-row" id="theme-chips">
-            <button class="chip" data-val="light" type="button">Light</button>
-            <button class="chip" data-val="dark" type="button">Dark</button>
-            <button class="chip" data-val="amoled" type="button">AMOLED Pure Black</button>
+            <button class="chip" data-val="light" type="button">Day</button>
+            <button class="chip" data-val="dark" type="button">Night Blue</button>
+            <button class="chip" data-val="amoled" type="button">AMOLED Black</button>
           </div>
         </div>
 
         <div class="field-group">
           <label>Accent Color</label>
           <div class="chip-row" id="accent-chips">
+            <button class="chip" data-val="Sky" type="button">Sky</button>
             <button class="chip" data-val="Cobalt" type="button">Cobalt</button>
             <button class="chip" data-val="Jade" type="button">Jade</button>
-            <button class="chip" data-val="Ocean" type="button">Ocean</button>
             <button class="chip" data-val="Violet" type="button">Violet</button>
             <button class="chip" data-val="Rose" type="button">Rose</button>
             <button class="chip" data-val="Amber" type="button">Amber</button>
-            <button class="chip" data-val="Mint" type="button">Mint</button>
           </div>
         </div>
 
@@ -192,8 +202,8 @@
         </div>
 
         <div class="field-group">
-          <label>Bubble Radius: <span id="radius-val">18px</span></label>
-          <input id="radius-slider" type="range" min="10" max="24" step="2" value="18">
+          <label>Bubble Radius: <span id="radius-val">14px</span></label>
+          <input id="radius-slider" type="range" min="8" max="22" step="2" value="14">
         </div>
 
         <div class="field-row">
@@ -202,15 +212,13 @@
         </div>
       </div>
 
-      <!-- Plugins Tab -->
       <div id="stab-plugins" class="modal-body is-hidden">
-        <p class="muted-note">Capability-based plugins run locally with explicit permissions and zero access to keys or recovery words.</p>
+        <p class="muted-note">Sandboxed plugins run locally with explicit permissions and zero access to keys or recovery words.</p>
         <div id="plugins-list" class="plugins-list"></div>
       </div>
 
-      <!-- Nodes Tab -->
       <div id="stab-nodes" class="modal-body is-hidden">
-        <p class="muted-note">Public directory: <code>aegis-messenger/official-nodes</code>. Enter any local or HTTPS Aegis Node 1.0.0 endpoint below.</p>
+        <p class="muted-note">Public directory: <code>aegis-messenger/official-nodes</code>. Connect to any Aegis Node 1.0.0 endpoint.</p>
         <div class="node-input-row">
           <input id="node-url-input" type="url" class="text-input" placeholder="http://127.0.0.1:8787">
           <button id="btn-connect-node" class="btn-primary btn-sm" type="button">Connect</button>
@@ -222,13 +230,12 @@
         </div>
       </div>
 
-      <!-- Account Tab -->
       <div id="stab-account" class="modal-body is-hidden">
         <div class="field-group">
           <label>Anti-Spam Verification (Email or Phone OTP)</label>
-          <p class="muted-note">Bind one hashed email or E.164 phone number to prevent Sybil spam. Plaintext is never stored on-chain.</p>
+          <p class="muted-note">One hashed email or phone = one verified account. Plaintext is never stored on-chain.</p>
           <div class="node-input-row" style="margin-top:8px;">
-            <select id="auth-channel" class="text-input" style="max-width:110px;">
+            <select id="auth-channel" class="text-input" style="max-width:105px;">
               <option value="email">Email</option>
               <option value="phone">Phone</option>
             </select>
@@ -242,7 +249,7 @@
           <div id="auth-status-box" class="info-box" style="margin-top:8px;">Not verified yet.</div>
         </div>
         <div class="field-group">
-          <label>Account Address (SHA-256 / Ed25519 Derived)</label>
+          <label>Account Address</label>
           <code id="acc-address" class="mono-box"></code>
         </div>
         <div class="field-group">
@@ -251,7 +258,7 @@
         </div>
         <div class="field-row">
           <button id="btn-reveal-phrase" class="btn-secondary" type="button">Reveal / Hide Phrase</button>
-          <button id="btn-logout" class="btn-danger" type="button">Sign Out &amp; Wipe Local Vault</button>
+          <button id="btn-logout" class="btn-danger" type="button">Sign Out &amp; Wipe Vault</button>
         </div>
       </div>
     </div>
@@ -261,11 +268,11 @@
   <div id="safety-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="Safety Number">
     <div class="modal-card modal-sm">
       <header class="modal-head">
-        <h2>Verify Safety Number</h2>
-        <button id="btn-close-safety" class="icon-btn" type="button">✕</button>
+        <h2>Safety Number</h2>
+        <button id="btn-close-safety" class="hdr-icon-btn" type="button">✕</button>
       </header>
       <div class="modal-body">
-        <p class="muted-note">Compare this 60-digit fingerprint with <strong id="safety-peer-name"></strong> to verify end-to-end encryption.</p>
+        <p class="muted-note">Compare this 60-digit fingerprint with <strong id="safety-peer-name"></strong> to confirm E2EE.</p>
         <code id="safety-digits-box" class="safety-digits-box"></code>
       </div>
     </div>
@@ -275,12 +282,12 @@
   <div id="newchat-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="New Chat">
     <div class="modal-card modal-sm">
       <header class="modal-head">
-        <h2>Start New Chat</h2>
-        <button id="btn-close-newchat" class="icon-btn" type="button">✕</button>
+        <h2>New Chat</h2>
+        <button id="btn-close-newchat" class="hdr-icon-btn" type="button">✕</button>
       </header>
       <form id="newchat-form" class="modal-body">
         <div class="field-group">
-          <label>Display Name or @handle</label>
+          <label>Name or @handle</label>
           <input id="newchat-name" type="text" class="text-input" placeholder="@bob" required>
         </div>
         <div class="field-group">
@@ -290,7 +297,7 @@
             <option value="mls">Group Chat (OpenMLS)</option>
           </select>
         </div>
-        <button class="btn-primary" type="submit">Create Chat</button>
+        <button class="btn-primary" type="submit">Start Chat</button>
       </form>
     </div>
   </div>
